@@ -5,4 +5,5 @@
 * has a config file
 
 ##### Cons:
-* doesn't support multiple files
+* doesn't support multiple files via shebang or CLI
+* doesn't support passing in compiler flags via shebang or CLI
