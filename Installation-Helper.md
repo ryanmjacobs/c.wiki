@@ -37,3 +37,13 @@ curl -s https://gist.githubusercontent.com/ellzey/c92b7273325fb210bf13/raw/4a448
 ```
 
 ![Remote Install SS](http://i.imgur.com/4bO9w2v.png)
+
+This allows for easy installs on your development servers (_note_: `./devservers` is a just a file with a list of hosts).
+
+```bash
+for devserver in `cat ./devservers`; 
+do 
+  ssh $devserver "curl https://strcpy.net/install-c.sh | INSTALL_PREFIX=~/bin bash /dev/stdin uninst";
+  ssh $devserver "curl https://strcpy.net/install-c.sh | INSTALL_PREFIX=~/bin bash /dev/stdin inst";
+done
+```
