@@ -1,0 +1,5 @@
+# Projects like this one, possibly better and more configurable.
+
+[c99sh](https://github.com/RhysU/c99sh)
+
+> A shebang-friendly script for "interpreting" single C99 and C++ files, including rcfile support.
