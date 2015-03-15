@@ -1,1 +1,1 @@
-Welcome to the c wiki!
+# [Start Here](https://github.com/ryanmjacobs/c/wiki/The-c-Wiki)
