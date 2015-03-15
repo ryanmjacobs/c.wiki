@@ -2,6 +2,11 @@
 
 This is a quick installation script which does not depend on anything but `bash` & `curl`. This can either be downloaded and executed locally, or run remotely.
 
+If you want to keep it simple, you can always just use:
+```bash
+wget https://raw.githubusercontent.com/ryanmjacobs/c/master/c -O /usr/bin/c
+```
+
 ## Download
 
 The latest version can always be found at the following URLs:
