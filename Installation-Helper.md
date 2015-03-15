@@ -11,20 +11,12 @@ The latest version can always be found at the following URLs:
 
 ## Local Usage
 
-```bash
-cat install-c.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin inst
-cat install-c.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin uninst
-cat install-c.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin help
-cat install-c.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin about
-```
-
-is the same as
-
 ````bash
-INSTALL_PREFIX=/home/mthomas/bin/ ./install-c.sh inst
-INSTALL_PREFIX=/home/mthomas/bin/ ./install-c.sh uninst
-INSTALL_PREFIX=/home/mthomas/bin/ ./install-c.sh help
-INSTALL_PREFIX=/home/mthomas/bin/ ./install-c.sh about
+export INSTALL_PREFIX=~/bin
+./install-c.sh inst         # to install
+./install-c.sh uninst       # to uninstall
+./install-c.sh help         # general help
+./install-c.sh about        # about ... stuff.
 ```
 
 ![Local Install SS](http://i.imgur.com/kY6BDnJ.png)
