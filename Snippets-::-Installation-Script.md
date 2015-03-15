@@ -1,6 +1,6 @@
 # The Script
 
-If the script can be used without having any of the local files available. The script will automatically use `curl` to fetch the latest `c` script from master and install it from there.a
+If the script can be used without having any of the local files available. The script will automatically use `curl` to fetch the latest `c` script from master and install it from there. The latest version of the script can always be found here: https://strcpy.net/install-c.sh
 
 ```bash
 #!/usr/bin/env bash
@@ -119,7 +119,7 @@ esac
 
 ## Local Usage
 
-```
+```bash
 cat install.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin inst
 cat install.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin uninst
 cat install.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin help
@@ -128,17 +128,20 @@ cat install.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin about
 
 is the same as
 
-````
+````bash
 INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin inst
 INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin uninst
 INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin help
 INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin about
 ```
 
+![Local Install SS](http://i.imgur.com/kY6BDnJ.png)
+
 ## Remote Installation
 
+As stated previously, this script can be run independently, only `curl` is needed.
 ```
-curl -s https://gist.github.com/ellzey/c92b7273325fb210bf13/raw/4a448404c5ff32ecb5b8ef3b3b809cd63ca9d17b/install-c.sh | INSTALL_PREFIX=~/bin bash /dev/stdin inst
+curl -s https://strcpy.net/install-c.sh | INSTALL_PREFIX=~/bin bash /dev/stdin inst
 ```
 
-![Install SS](http://i.imgur.com/kY6BDnJ.png)
+![Remote Install SS](http://i.imgur.com/4bO9w2v.png)
