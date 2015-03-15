@@ -1,5 +1,7 @@
 # The Script
 
+If the script can be used without having any of the local files available. The script will automatically use `curl` to fetch the latest `c` script from master and install it from there.a
+
 ```bash
 #!/usr/bin/env bash
 
@@ -25,7 +27,7 @@ echo -e -n "\nEnvs\n ${C_BLUE}INSTALL_PREFIX${C_RST}=${C_BBLUE}$INSTALL_PREFIX $
 
 about() {
 usage
-cat << EOF 
+cat << EOF
 c is a very simple, but useful utlility for quickly
 compiling and executing C code without any hubbubb.
 
@@ -39,13 +41,18 @@ cat <<EOF
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 DO NOT USE THIS AS BUILD SYSTEM, FAILURE AWAITS YOU
-IF USED AS WHICH!! 
+IF USED AS WHICH!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 EOF
 
 echo -e -n ${C_RST}
 }
 
+if [ ! -f ./c ]; then
+	has_script=0
+else
+	has_script=1
+fi
 
 case "${1}" in
 	uninst)
@@ -60,7 +67,7 @@ case "${1}" in
 			echo -e "${C_RST}"
 			exit 1
 		fi
-		
+
 		exit
 		;;
 
@@ -75,18 +82,30 @@ case "${1}" in
 		;;
 
 	inst)
+		script_file="./c"
+
+		if [ $has_script -eq 0 ]; then
+			curl -s https://raw.githubusercontent.com/ryanmjacobs/c/master/c >/tmp/c
+			script_file="/tmp/c"
+		fi
+
 		install -v -d -m 0755 "$INSTALL_PREFIX"
 
 		if [ $? -ne 0 ]; then
 			exit 1
 		fi
 
-		install -v -m 0755 "./c" "$INSTALL_PREFIX"
+		install -v -m 0755 "${script_file}" "$INSTALL_PREFIX"
 
 		if [ $? -ne 0 ]; then
 			exit 1
 		fi
 
+		if [ $has_script -eq 0 ]; then
+			if [ -f $script_file ]; then
+				rm -rf $script_file
+			fi
+		fi
 
 		exit 0
 		;;
@@ -95,10 +114,10 @@ case "${1}" in
 		usage
 		exit 1
 		;;
-esac 
+esac
 ```
 
-## Usage
+## Local Usage
 
 ```
 cat install.sh | INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin inst
@@ -116,10 +135,10 @@ INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin help
 INSTALL_PREFIX=/home/mthomas/bin/ bash /dev/stdin about
 ```
 
-### Via Curl
+## Remote Installation
 
 ```
-curl -s https://raw.githubusercontent.com/ellzey/c/master/install.sh | INSTALL_PREFIX=~/bin bash /dev/stdin inst
+curl -s https://gist.github.com/ellzey/c92b7273325fb210bf13/raw/4a448404c5ff32ecb5b8ef3b3b809cd63ca9d17b/install-c.sh | INSTALL_PREFIX=~/bin bash /dev/stdin inst
 ```
 
-![Install SS](http://i.imgur.com/9Gq3UHx.png)
+![Install SS](http://i.imgur.com/kY6BDnJ.png)
